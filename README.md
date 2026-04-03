@@ -1,6 +1,6 @@
 # 🛡 Smart City Zero-Trust Secure API Gateway
 
-> **Hackathon Demo Project** — A visually impressive, fully functional frontend prototype simulating enterprise-grade API security for urban infrastructure systems.
+> **Hackathon Project** — A visually impressive, fully functional frontend prototype simulating enterprise-grade API security for urban infrastructure systems.
 
 ![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
 ![React](https://img.shields.io/badge/React-18.2-61dafb?style=flat-square&logo=react)
