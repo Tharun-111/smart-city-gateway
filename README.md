@@ -233,7 +233,7 @@ MIT License — Free to use for hackathons, demos, and learning.
 ## 👨‍💻 Author
 
 **Tharun Narasimman**
-- GitHub: [@tharunnarasimman11-oss](https://github.com/tharunnarasimman11-oss)
+- GitHub: [@Tharun-111](https://github.com/Tharun-111)
 
 ---
 
