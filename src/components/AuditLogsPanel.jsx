@@ -2,7 +2,8 @@ import { LS } from '../utils/storage';
 import { ROLE_COLORS } from '../utils/constants';
 
 export default function AuditLogsPanel() {
-  const logs = LS.get('sc_logs') || [];
+  const saved = LS.get('sc_demo_logs_v2');
+  const logs = Array.isArray(saved) ? saved : [];
 
   return (
     <div className="glass fade-up" style={{ padding: '24px', marginTop: 24 }}>
@@ -12,7 +13,7 @@ export default function AuditLogsPanel() {
           <div style={{ fontSize: 11, color: '#475569', marginTop: 2 }}>{logs.length} entries · All API access events</div>
         </div>
         <div style={{ fontSize: 10, padding: '5px 14px', background: 'rgba(0,255,157,.07)', border: '1px solid rgba(0,255,157,.2)', borderRadius: 20, color: '#00ff9d', display: 'flex', alignItems: 'center', gap: 7 }}>
-          <span className="sdot sdot-green" style={{ marginRight: 0 }} />&nbsp;Live Logging
+          <span className="sdot sdot-green" style={{ marginRight: 0 }} />&nbsp;Local Demo Log
         </div>
       </div>
 

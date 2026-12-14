@@ -1,9 +1,9 @@
 export default function SecurityBanner() {
   const items = [
-    'Security Layer Active',
-    'Role-Based Access Enforced',
-    'API Protection Enabled',
-    'Monitoring & Audit Logs Active',
+    'Fictional City Data',
+    'Role-Based Access Simulation',
+    'No Live API Requests',
+    'Local Demo Audit Log',
   ];
 
   return (
@@ -15,11 +15,11 @@ export default function SecurityBanner() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <span style={{ fontSize: 14 }}>🔒</span>
           <span className="orb" style={{ fontSize: 10, color: '#00ff9d', fontWeight: 700, letterSpacing: 2 }}>
-            SYSTEM SECURITY STATUS
+            SIMULATION STATUS
           </span>
         </div>
         <div style={{ fontSize: 10, color: '#00ff9d', padding: '3px 12px', background: 'rgba(0,255,157,.08)', borderRadius: 20, border: '1px solid rgba(0,255,157,.2)' }}>
-          ALL CLEAR
+          DEMO ONLY
         </div>
       </div>
 

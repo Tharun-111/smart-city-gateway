@@ -20,12 +20,11 @@ function ApiCard({ api, allowed, readOnly, onClick }) {
         '--cc': info.color,
         border: `1px solid ${hov && allowed ? info.color + '50' : allowed ? info.color + '20' : 'rgba(255,255,255,.05)'}`,
         opacity: allowed ? 1 : 0.28,
-        cursor: allowed ? 'pointer' : 'not-allowed',
+        cursor: 'default',
         padding: '22px',
         boxShadow: hov && allowed ? `0 22px 60px rgba(0,0,0,.5),0 0 36px ${info.glow || 'rgba(0,212,255,.1)'}` : 'none',
         transition: 'all .35s cubic-bezier(.22,1,.36,1)',
       }}
-      onClick={() => { if (!allowed || api === 'Audit Logs') return; onClick(api); }}
       onMouseEnter={() => setHov(true)}
       onMouseLeave={() => setHov(false)}
     >
@@ -41,16 +40,20 @@ function ApiCard({ api, allowed, readOnly, onClick }) {
       <div className="orb" style={{ fontSize: 14, fontWeight: 700, color: allowed ? '#fff' : '#334155', marginBottom: 7 }}>{api}</div>
 
       <div style={{ fontSize: 11, color: '#334155', lineHeight: 1.65, marginBottom: 14 }}>
-        {api === 'Traffic API' && 'Real-time urban traffic monitoring & incident management'}
-        {api === 'Water API' && 'Municipal water consumption & distribution control'}
+        {api === 'Traffic API' && 'Sample urban traffic conditions and incident counts'}
+        {api === 'Water API' && 'Sample water consumption and distribution readings'}
         {api === 'Power API' && 'Power grid status & outage restoration tracking'}
-        {api === 'Audit Logs' && 'Security event logs & complete access history review'}
+        {api === 'Audit Logs' && 'Review local demo audit entries'}
       </div>
 
       {allowed ? (
         <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 11, color: info.color }}>
           <span className="sdot" style={{ width: 6, height: 6, background: info.color, boxShadow: `0 0 ${hov ? 12 : 5}px ${info.color}`, transition: 'box-shadow .3s', marginRight: 0 }} />
-          <span style={{ marginLeft: 4 }}>{hov ? 'Click to verify →' : 'Protected endpoint'}</span>
+          {api === 'Audit Logs' ? <a href="#demo-audit">Go to demo audit log</a> : (
+            <button type="button" className="btn-secondary" onClick={() => onClick(api)}>
+              Open {api} sample
+            </button>
+          )}
         </div>
       ) : (
         <div style={{ fontSize: 11, color: '#1e293b' }}>🔒 Insufficient permissions</div>
@@ -96,7 +99,7 @@ export default function Dashboard({ user, onLogout }) {
             </span>
           </div>
           <p style={{ fontSize: 12, color: '#475569', marginTop: 6 }}>
-            Authenticated · {allowedApis.length} endpoint{allowedApis.length !== 1 ? 's' : ''} authorized · Session secured with Zero-Trust policy
+            Sample session · {allowedApis.length} permitted demo view{allowedApis.length !== 1 ? 's' : ''} · Fictional data
           </p>
         </div>
 
@@ -132,7 +135,7 @@ export default function Dashboard({ user, onLogout }) {
         </div>
 
         {/* Audit Logs */}
-        {allowedApis.includes('Audit Logs') && <AuditLogsPanel />}
+        {allowedApis.includes('Audit Logs') && <section id="demo-audit" aria-label="Demo audit log"><AuditLogsPanel /></section>}
       </div>
 
       {/* Modals */}

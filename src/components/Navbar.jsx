@@ -43,7 +43,7 @@ export default function Navbar({ user, onLogout }) {
           {user.name[0].toUpperCase()}
         </div>
         <button className="btn-secondary" style={{ fontSize: 10, padding: '7px 14px', flexShrink: 0 }} onClick={onLogout}>
-          Logout
+          Exit demo
         </button>
       </div>
     </nav>

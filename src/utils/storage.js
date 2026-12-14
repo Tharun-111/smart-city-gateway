@@ -1,17 +1,13 @@
 // ─── LocalStorage Utility ────────────────────────────────────────────────────
 export const LS = {
   get: (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
-  set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
-  del: (k) => localStorage.removeItem(k),
+  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* Demo works without persistence. */ } },
 };
-
-// ─── Generate Fake JWT ────────────────────────────────────────────────────────
-export const fakeJWT = (user) =>
-  btoa(JSON.stringify({ sub: user.email, role: user.role, name: user.name, iat: Date.now() }));
 
 // ─── Add Audit Log Entry ──────────────────────────────────────────────────────
 export const addLog = (user, api, result) => {
-  const logs = LS.get('sc_logs') || [];
+  const saved = LS.get('sc_demo_logs_v2');
+  const logs = Array.isArray(saved) ? saved : [];
   logs.unshift({
     user: user.name,
     role: user.role,
@@ -19,5 +15,5 @@ export const addLog = (user, api, result) => {
     timestamp: new Date().toLocaleString(),
     result,
   });
-  LS.set('sc_logs', logs.slice(0, 200));
+  LS.set('sc_demo_logs_v2', logs.slice(0, 200));
 };

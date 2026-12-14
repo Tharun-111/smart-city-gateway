@@ -4,9 +4,9 @@ export default function ZeroTrustModal({ api, role, allowed, onComplete, onClose
   const [step, setStep] = useState(0);
 
   const steps = [
-    { icon: '🔑', label: 'Verifying JWT Token',            ms: 700 },
+    { icon: '🔑', label: 'Checking Sample Session',            ms: 700 },
     { icon: '👤', label: 'Checking Role-Based Access',     ms: 750 },
-    { icon: '⚡', label: 'Applying Rate Limit Policy',     ms: 600 },
+    { icon: '⚡', label: 'Simulating Rate Limit Check',     ms: 600 },
     { icon: '📝', label: 'Logging Request to Audit Trail', ms: 500 },
     {
       icon: allowed ? '✅' : '🚫',
@@ -84,7 +84,7 @@ export default function ZeroTrustModal({ api, role, allowed, onComplete, onClose
                 <div style={{ padding: '18px', background: 'rgba(0,255,157,.07)', border: '1px solid rgba(0,255,157,.28)', borderRadius: 12, textAlign: 'center', marginBottom: 16 }}>
                   <div style={{ fontSize: 30, marginBottom: 6 }}>🟢</div>
                   <div className="orb" style={{ color: '#00ff9d', fontSize: 14, fontWeight: 700, marginBottom: 4 }}>Access Granted</div>
-                  <div style={{ fontSize: 11, color: '#475569' }}>Token valid · Role authorized · Request logged</div>
+                  <div style={{ fontSize: 11, color: '#475569' }}>Sample role permits access. Opening data adds a local audit entry.</div>
                 </div>
                 <button className="btn-primary" style={{ width: '100%', padding: '13px' }} onClick={onComplete}>
                   View API Data →

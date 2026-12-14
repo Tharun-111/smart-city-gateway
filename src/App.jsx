@@ -1,10 +1,9 @@
 import { useState, useEffect } from 'react';
-import { LS } from './utils/storage';
+import { sampleUser, clearLegacyDemoData } from './utils/demoSession';
 import { GLOBAL_CSS } from './utils/globalStyles';
 import CyberBackground, { Particles, MatrixRain } from './components/CyberBackground';
 import LandingPage from './pages/LandingPage';
-import SignupPage  from './pages/SignupPage';
-import LoginPage   from './pages/LoginPage';
+import DemoRoles from './pages/DemoRoles';
 import Dashboard   from './pages/Dashboard';
 
 // Inject global styles once
@@ -22,16 +21,18 @@ export default function App() {
   const [page, setPage] = useState('landing');
   const [user, setUser] = useState(null);
 
-  // Persist session
   useEffect(() => {
-    const u = LS.get('sc_user');
-    const t = LS.get('sc_token');
-    if (u && t) { setUser(u); setPage('dashboard'); }
+    try { clearLegacyDemoData(window.localStorage); } catch { /* Storage can be disabled. */ }
   }, []);
 
+  const start = (role) => {
+    const sample = sampleUser(role);
+    if (!sample) return;
+    setUser(sample);
+    setPage('dashboard');
+  };
+
   const logout = () => {
-    LS.del('sc_token');
-    LS.del('sc_user');
     setUser(null);
     setPage('landing');
   };
@@ -45,8 +46,7 @@ export default function App() {
       <div className="scan-line" />
 
       {page === 'landing'   && <LandingPage onNavigate={setPage} />}
-      {page === 'signup'    && <SignupPage  onNavigate={setPage} />}
-      {page === 'login'     && <LoginPage  onNavigate={setPage} onLogin={setUser} />}
+      {page === 'roles' && <DemoRoles onStart={start} onBack={() => setPage('landing')} />}
       {page === 'dashboard' && user && <Dashboard user={user} onLogout={logout} />}
     </>
   );
